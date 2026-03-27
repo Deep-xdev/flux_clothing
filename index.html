@@ -74,6 +74,65 @@
         /* --- Scroll Animation --- */
         .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
         .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* =========================================
+           MOBILE RESPONSIVENESS (Media Queries)
+           ========================================= */
+        @media (max-width: 768px) {
+            
+            /* 1. Stack the Navigation cleanly */
+            .navbar {
+                flex-direction: column;
+                padding: 1.5rem 5%;
+                gap: 1.5rem;
+                background: linear-gradient(rgba(0,0,0,0.8), transparent); /* Helps text readability */
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+
+            /* 2. Scale down the massive Hero Typography */
+            .hero-content h1 {
+                font-size: 3.2rem; /* Much better for phones */
+            }
+            .hero-content p {
+                font-size: 0.95rem;
+                padding: 0 1rem;
+            }
+
+            /* 3. Tighten up the section padding */
+            .showcase {
+                padding: 4rem 1rem 2rem;
+            }
+            .section-main-title {
+                font-size: 2.2rem;
+                margin-top: 1rem;
+            }
+            .sub-category-title {
+                font-size: 1.5rem;
+                margin-top: 3rem;
+            }
+
+            /* 4. Fix the Grid: Create a neat 2-column layout for phones */
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr); /* Forces 2 items side-by-side */
+                gap: 1rem; /* Smaller gaps for small screens */
+            }
+
+            /* Adjust text inside the smaller product cards */
+            .product-info h3 {
+                font-size: 0.9rem;
+            }
+            .product-info .description {
+                display: none; /* Hiding the long description on phones makes it look much cleaner */
+            }
+            .product-info .price {
+                font-size: 0.85rem;
+            }
+        }
     </style>
 </head>
 <body>
